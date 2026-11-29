@@ -276,17 +276,6 @@
     }
     .col-summary-num { font-size: 24px; font-weight: 900; color: #8c5a00; line-height: 1.1; }
     .col-summary-sub { font-size: 12px; color: #6e5621; margin-top: 3px; font-weight: 600; }
-    .col-filter-bar {
-      display: flex; gap: 6px;
-    }
-    .col-filter-btn {
-      flex: 1; padding: 8px 6px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card);
-      font-size: 12px; font-weight: 700; color: var(--sub); cursor: pointer;
-    }
-    .col-filter-btn.active {
-      background: var(--accent); color: #fff; border-color: var(--accent);
-    }
     .col-list {
       display: flex; flex-direction: column; gap: 10px;
     }
@@ -723,7 +712,7 @@
     </div>
   </section>
 
-  <!-- 2-2. 獲得コレクション画面 -->
+  <!-- 2-2. 獲得コレクション画面（ネタバレ防止のため分類フィルターなし） -->
   <section id="scr-collection" class="screen">
     <div class="header">
       <div class="header-title">🎁 応援コレクション</div>
@@ -736,11 +725,6 @@
           <div class="col-summary-sub" id="col-progress-sub">5日連続達成ごとに新しい応援メッセージが解放されます</div>
         </div>
         <div style="font-size:32px; line-height:1;">🏆</div>
-      </div>
-      <div class="col-filter-bar">
-        <button class="col-filter-btn active" id="flt-all" onclick="setCollectionFilter('all')">すべて</button>
-        <button class="col-filter-btn" id="flt-doraemon" onclick="setCollectionFilter('doraemon')">ドラえもん系</button>
-        <button class="col-filter-btn" id="flt-suidow" onclick="setCollectionFilter('suidow')">水ダウ風</button>
       </div>
       <div class="col-list" id="col-list"></div>
     </div>
@@ -896,7 +880,7 @@
     </div>
   </div>
 
-  <!-- 5日連続達成・特別応援メッセージモーダル（ドラえもん系＆水ダウ風共用） -->
+  <!-- 5日連続達成・特別応援メッセージモーダル -->
   <div id="modal-bonus" class="overlay">
     <div id="bonus-card-container" style="width:100%; max-width:355px;"></div>
   </div>
@@ -945,7 +929,6 @@ let calMonth = new Date().getMonth() + 1;
 let pendingAfterCelebrate = null;
 let pendingAfterBonus = null;
 let collectionItems = [];
-let collectionFilter = 'all';
 
 // 解答画面の分割・ズーム状態
 let splitMode = 'std'; // 'std' | 'wide' | 'full' | 'custom'
@@ -1345,8 +1328,6 @@ async function openCollection() {
         ? `累計 ${collectionItems.length}回獲得！カードをタップすると演出つきで見返せます`
         : '5日連続達成ごとに新しい応援メッセージが解放されます';
 
-    collectionFilter = 'all';
-    updateFilterButtons();
     renderCollectionList();
     showScreen('scr-collection');
   } catch (e) {
@@ -1356,33 +1337,14 @@ async function openCollection() {
   }
 }
 
-function setCollectionFilter(flt) {
-  collectionFilter = flt;
-  updateFilterButtons();
-  renderCollectionList();
-}
-
-function updateFilterButtons() {
-  document.getElementById('flt-all').classList.toggle('active', collectionFilter === 'all');
-  document.getElementById('flt-doraemon').classList.toggle('active', collectionFilter === 'doraemon');
-  document.getElementById('flt-suidow').classList.toggle('active', collectionFilter === 'suidow');
-}
-
 function renderCollectionList() {
   const wrap = document.getElementById('col-list');
   wrap.innerHTML = '';
 
-  const filtered = collectionItems
-    .map((item, idx) => ({ item, idx }))
-    .filter(({ item }) => {
-      if (collectionFilter === 'all') return true;
-      return item.type === collectionFilter;
-    });
-
-  if (filtered.length === 0) {
+  if (collectionItems.length === 0) {
     wrap.innerHTML = `
       <div class="col-empty">
-        まだこのカテゴリの獲得メッセージがありません。<br>
+        まだ獲得した応援メッセージがありません。<br>
         毎日スタンプをためて <strong>5日連続</strong> を達成すると、<br>
         ここに特別な応援メッセージがコレクションされていきます！
       </div>
@@ -1390,7 +1352,7 @@ function renderCollectionList() {
     return;
   }
 
-  filtered.forEach(({ item, idx }) => {
+  collectionItems.forEach((item, idx) => {
     const btn = document.createElement('button');
     const isSuidow = item.type === 'suidow';
     btn.className = 'col-item-card' + (isSuidow ? ' suidow-card' : '');
@@ -1402,7 +1364,7 @@ function renderCollectionList() {
         <div style="min-width:0; flex:1;">
           <div class="col-item-meta">
             <span class="col-badge" style="background:#dc2626; color:#fff;">🔥 ${item.milestoneDays}日連続</span>
-            <span class="col-badge" style="background:#facc15; color:#111;">水ダウ風</span>
+            <span class="col-badge" style="background:#facc15; color:#111;">特別検証</span>
           </div>
           <div class="col-item-title">${escapeHtml(item.title)}</div>
           <div class="col-item-date">獲得日：${escapeHtml(item.dateKey || '')}</div>
