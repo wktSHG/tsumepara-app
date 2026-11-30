@@ -247,26 +247,90 @@
     }
 
     /* 日別記録モーダル */
+    .daily-modal {
+      max-width: 400px;
+      max-height: 88dvh;
+      overflow: hidden;
+      padding: 18px 16px 16px;
+      gap: 10px;
+    }
     .daily-modal-date {
       font-size: 16px; font-weight: 800; color: var(--text);
+      flex: 0 0 auto;
     }
     .daily-stats-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-      margin: 4px 0;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      flex: 0 0 auto;
     }
     .daily-stat-box {
-      background: #faf9f6; border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 8px; text-align: center;
+      background: #faf9f6; border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 4px; text-align: center;
     }
     .daily-stat-val {
-      font-size: 22px; font-weight: 900; line-height: 1.15;
+      font-size: 16px; font-weight: 900; line-height: 1.15;
       color: var(--text); font-variant-numeric: tabular-nums;
     }
     .daily-stat-val.ok { color: var(--ok); }
     .daily-stat-val.ng { color: var(--ng); }
     .daily-stat-val.acc { color: var(--accent); }
     .daily-stat-label {
-      font-size: 11px; font-weight: 700; color: var(--sub); margin-top: 4px;
+      font-size: 10px; font-weight: 700; color: var(--sub); margin-top: 3px;
+    }
+    .daily-list-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 700; color: var(--sub);
+      padding-top: 2px; flex: 0 0 auto;
+    }
+    .daily-prob-list {
+      flex: 1 1 auto; min-height: 68px;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      display: flex; flex-direction: column; gap: 7px;
+      text-align: left;
+      padding: 2px 1px;
+    }
+    .daily-prob-item {
+      width: 100%;
+      background: #faf9f6; border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 10px;
+      display: flex; align-items: center; gap: 9px;
+      cursor: pointer; text-align: left; color: var(--text);
+    }
+    .daily-prob-item:active {
+      background: #f0ede5; transform: scale(0.99);
+    }
+    .daily-prob-order {
+      font-size: 11px; font-weight: 800; color: var(--sub);
+      min-width: 18px; text-align: center; flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .daily-prob-mark {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 900; flex-shrink: 0;
+    }
+    .daily-prob-mark.ok {
+      background: #e6f4ea; color: var(--ok); border: 1px solid #b7dfc0;
+    }
+    .daily-prob-mark.ng {
+      background: #fdecea; color: var(--ng); border: 1px solid #f5c6cb;
+    }
+    .daily-prob-info {
+      flex: 1 1 auto; min-width: 0;
+    }
+    .daily-prob-title {
+      font-size: 13px; font-weight: 800; line-height: 1.3;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .daily-prob-sub {
+      font-size: 11px; color: var(--sub); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .daily-prob-arrow {
+      font-size: 16px; font-weight: 700; color: #9aa09c; flex-shrink: 0;
+    }
+    .daily-list-status {
+      text-align: center; font-size: 12px; color: var(--sub);
+      padding: 18px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px;
     }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -348,9 +412,24 @@
 
     /* 問題画面 */
     .meta-bar {
-      flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+      flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 6px 14px; background: #edeae2; font-size: 12px; color: #3a3f3b;
     }
+    .review-meta-bar {
+      display: none;
+      background: #eef4ec; border-bottom: 1px solid #d5e3d3;
+      font-size: 12px; font-weight: 700; color: #244620;
+    }
+    .review-meta-bar.show {
+      display: flex;
+    }
+    .review-mark-pill {
+      padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 800;
+      margin-right: 4px;
+    }
+    .review-mark-pill.ok { background: #e6f4ea; color: var(--ok); border: 1px solid #b7dfc0; }
+    .review-mark-pill.ng { background: #fdecea; color: var(--ng); border: 1px solid #f5c6cb; }
+
     .board-stage {
       flex: 1 1 auto; min-height: 0;
       display: flex; align-items: center; justify-content: center;
@@ -476,6 +555,15 @@
     }
     .btn-ng { background: var(--ng); }
     .btn-ok { background: var(--ok); }
+    .review-nav-btn {
+      flex: 0 0 54px; padding: 12px 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: #faf8f4; color: var(--text);
+      font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .review-nav-btn:disabled {
+      opacity: 0.35; cursor: default;
+    }
 
     /* 保護者設定 */
     .admin-body {
@@ -640,6 +728,9 @@
       width: 36px; height: 36px; border: 4px solid #e0ddd5; border-top-color: var(--accent);
       border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto;
     }
+    .spinner.mini {
+      width: 24px; height: 24px; border-width: 3px;
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
     .err-msg { color: var(--ng); font-size: 13px; min-height: 18px; }
   </style>
@@ -783,7 +874,7 @@
     </div>
   </section>
 
-  <!-- 4. 解答画面（問題図＋解答の同時表示） -->
+  <!-- 4. 解答画面（問題図＋解答の同時表示・確認専用モード兼用） -->
   <section id="scr-answer" class="screen">
     <div class="header">
       <div class="header-title" id="a-title">解答</div>
@@ -794,8 +885,15 @@
       </div>
     </div>
 
+    <!-- 確認専用モード時のみ表示する詳細バー -->
+    <div class="meta-bar review-meta-bar" id="a-review-meta">
+      <span id="a-review-left" style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</span>
+      <span id="a-review-right" style="flex-shrink:0;">-</span>
+    </div>
+
     <div class="split-wrap" id="split-wrap">
       <div class="answer-q-pane" id="answer-q-pane">
+        <div id="a-q-loading" class="spinner mini" style="display:none;"></div>
         <img id="a-q-img" alt="問題図" />
       </div>
 
@@ -827,9 +925,17 @@
       </div>
     </div>
 
-    <div class="bottom-bar">
+    <!-- 通常演習時の下部ボタン -->
+    <div class="bottom-bar" id="a-bottom-session">
       <button class="btn-ng" onclick="submitResult(false)">× 不正解</button>
       <button class="btn-ok" onclick="submitResult(true)">○ 正解</button>
+    </div>
+
+    <!-- 確認専用モード時の下部ボタン（記録は変更しない） -->
+    <div class="bottom-bar" id="a-bottom-review" style="display:none;">
+      <button class="review-nav-btn" id="btn-rev-prev" onclick="moveReviewItem(-1)" aria-label="前の問題">◀</button>
+      <button class="secondary-btn" style="flex:1; padding:12px;" onclick="closeReviewMode()">日別記録にもどる</button>
+      <button class="review-nav-btn" id="btn-rev-next" onclick="moveReviewItem(1)" aria-label="次の問題">▶</button>
     </div>
   </section>
 
@@ -901,7 +1007,7 @@
 
   <!-- 日別記録モーダル -->
   <div id="modal-daily" class="overlay" onclick="handleDailyOverlayClick(event)">
-    <div class="modal">
+    <div class="modal daily-modal">
       <div class="daily-modal-date" id="daily-modal-date">2026年11月30日（月）の記録</div>
       <div class="daily-stats-grid">
         <div class="daily-stat-box">
@@ -921,7 +1027,12 @@
           <div class="daily-stat-label">正答率</div>
         </div>
       </div>
-      <button class="secondary-btn" onclick="closeDailyModal()">閉じる</button>
+      <div class="daily-list-head">
+        <span>解いた問題（解いた順）</span>
+        <span>タップで問題・解答を確認</span>
+      </div>
+      <div class="daily-prob-list" id="daily-prob-list"></div>
+      <button class="secondary-btn" style="flex:0 0 auto; padding:11px;" onclick="closeDailyModal()">閉じる</button>
     </div>
   </div>
 
@@ -979,13 +1090,18 @@ let elapsedSec = 0;
 let adminProblems = [];
 let colabUrlCache = '';
 
-// 連続記録・カレンダー・コレクション状態
+// 連続記録・カレンダー・コレクション・日別確認状態
 let streakState = null;
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth() + 1;
 let pendingAfterCelebrate = null;
 let pendingAfterBonus = null;
 let collectionItems = [];
+let dailyModalReqId = 0;
+let dailyHistoryItems = [];
+let reviewIdx = -1;
+let reviewLoadSeq = 0;
+let isReviewMode = false;
 
 // 解答画面の分割・ズーム状態
 let splitMode = 'std'; // 'std' | 'wide' | 'full' | 'custom'
@@ -1011,6 +1127,13 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function formatElapsedSec(sec) {
+  const s = Math.max(0, parseInt(sec, 10) || 0);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m > 0 ? `${m}分${String(r).padStart(2, '0')}秒` : `${r}秒`;
 }
 
 function initGoogleAuth() {
@@ -1058,6 +1181,8 @@ function logout(msg = '') {
   idToken = '';
   sessionStorage.removeItem('tsumepara_token');
   stopTimer();
+  isReviewMode = false;
+  closeDailyModal();
   showScreen('scr-login');
   document.getElementById('login-err').textContent = msg;
 }
@@ -1310,8 +1435,16 @@ function renderCalendarGrid() {
   }
 }
 
-/* ====== 日別記録モーダル ====== */
-function openDailyModal(dateKey) {
+/* ====== 日別記録モーダル＆確認専用モード ====== */
+function setDailySummaryValues(total, correct, incorrect) {
+  const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
+  document.getElementById('daily-val-total').textContent = `${total}問`;
+  document.getElementById('daily-val-correct').textContent = `${correct}問`;
+  document.getElementById('daily-val-incorrect').textContent = `${incorrect}問`;
+  document.getElementById('daily-val-acc').textContent = `${acc}%`;
+}
+
+async function openDailyModal(dateKey) {
   if (!streakState) return;
   const statsMap = streakState.dailyStats || {};
   const rec = statsMap[dateKey];
@@ -1321,21 +1454,80 @@ function openDailyModal(dateKey) {
   const total = rec ? Number(rec.total || 0) : fallbackCount;
   const correct = rec ? Number(rec.correct || 0) : 0;
   const incorrect = rec ? Number(rec.incorrect || 0) : Math.max(0, total - correct);
-  const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
 
   const [y, m, d] = dateKey.split('-').map(Number);
   const dowLabels = ['日', '月', '火', '水', '木', '金', '土'];
   const dow = dowLabels[new Date(y, m - 1, d).getDay()];
 
   document.getElementById('daily-modal-date').textContent = `${y}年${m}月${d}日（${dow}）の記録`;
-  document.getElementById('daily-val-total').textContent = `${total}問`;
-  document.getElementById('daily-val-correct').textContent = `${correct}問`;
-  document.getElementById('daily-val-incorrect').textContent = `${incorrect}問`;
-  document.getElementById('daily-val-acc').textContent = `${acc}%`;
+  setDailySummaryValues(total, correct, incorrect);
+
+  const listWrap = document.getElementById('daily-prob-list');
+  listWrap.innerHTML = `
+    <div class="daily-list-status">
+      <div class="spinner mini"></div>
+      <div>この日の問題一覧を読み込み中...</div>
+    </div>
+  `;
+  dailyHistoryItems = [];
   document.getElementById('modal-daily').classList.add('show');
+
+  const reqId = ++dailyModalReqId;
+  try {
+    const data = await api('getDailyHistory', { dateKey });
+    if (reqId !== dailyModalReqId) return;
+    if (data && data.summary) {
+      setDailySummaryValues(
+        Number(data.summary.total || 0),
+        Number(data.summary.correct || 0),
+        Number(data.summary.incorrect || 0)
+      );
+    }
+    dailyHistoryItems = (data && data.items) ? data.items : [];
+    renderDailyProblemList();
+  } catch (e) {
+    if (reqId !== dailyModalReqId) return;
+    listWrap.innerHTML = `<div class="daily-list-status" style="color:var(--ng);">読み込みに失敗しました：${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function renderDailyProblemList() {
+  const listWrap = document.getElementById('daily-prob-list');
+  listWrap.innerHTML = '';
+
+  if (!dailyHistoryItems || dailyHistoryItems.length === 0) {
+    listWrap.innerHTML = `<div class="daily-list-status">この日の解答記録がありません。</div>`;
+    return;
+  }
+
+  dailyHistoryItems.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'daily-prob-item';
+    btn.type = 'button';
+    btn.onclick = () => openReviewItem(idx);
+
+    const movesText = item.moves ? `（${item.moves}手）` : '';
+    const titleParts = [item.issue, item.corner, item.number].filter(Boolean).join(' ');
+    const titleText = `${titleParts || item.problemId}${movesText}`;
+    const subParts = [];
+    if (item.author) subParts.push(item.author);
+    subParts.push(`解答時間 ${formatElapsedSec(item.elapsedSec)}`);
+
+    btn.innerHTML = `
+      <div class="daily-prob-order">${item.order}</div>
+      <div class="daily-prob-mark ${item.isCorrect ? 'ok' : 'ng'}">${item.isCorrect ? '○' : '×'}</div>
+      <div class="daily-prob-info">
+        <div class="daily-prob-title">${escapeHtml(titleText)}</div>
+        <div class="daily-prob-sub">${escapeHtml(subParts.join(' ｜ '))}</div>
+      </div>
+      <div class="daily-prob-arrow">›</div>
+    `;
+    listWrap.appendChild(btn);
+  });
 }
 
 function closeDailyModal() {
+  dailyModalReqId++;
   document.getElementById('modal-daily').classList.remove('show');
 }
 
@@ -1343,6 +1535,116 @@ function handleDailyOverlayClick(e) {
   if (e.target && e.target.id === 'modal-daily') {
     closeDailyModal();
   }
+}
+
+async function openReviewItem(idx) {
+  const item = dailyHistoryItems[idx];
+  if (!item) return;
+  if (!item.qImgId && !item.aImgId1 && !item.aImgId2) {
+    alert('この問題の画像データが見つかりませんでした。');
+    return;
+  }
+
+  isReviewMode = true;
+  reviewIdx = idx;
+  const loadSeq = ++reviewLoadSeq;
+
+  // モーダルは一時的に隠す（戻るときに再表示）
+  document.getElementById('modal-daily').classList.remove('show');
+  showScreen('scr-answer');
+
+  const movesStr = item.moves ? `（${item.moves}手）` : '';
+  document.getElementById('a-title').textContent = `確認 ${item.order}/${dailyHistoryItems.length} ${item.number}${movesStr}`;
+
+  // 確認専用バー・下部ナビを表示、通常演習の正誤ボタンを隠す
+  const revMeta = document.getElementById('a-review-meta');
+  revMeta.classList.add('show');
+  const markCls = item.isCorrect ? 'ok' : 'ng';
+  const markLabel = item.isCorrect ? '○ 正解' : '× 不正解';
+  const leftLabel = [item.issue, item.corner, item.author].filter(Boolean).join(' ');
+  document.getElementById('a-review-left').innerHTML =
+    `<span class="review-mark-pill ${markCls}">${markLabel}</span>${escapeHtml(leftLabel)}`;
+  document.getElementById('a-review-right').textContent = formatElapsedSec(item.elapsedSec);
+
+  document.getElementById('a-bottom-session').style.display = 'none';
+  document.getElementById('a-bottom-review').style.display = 'flex';
+  document.getElementById('btn-rev-prev').disabled = (idx <= 0);
+  document.getElementById('btn-rev-next').disabled = (idx >= dailyHistoryItems.length - 1);
+
+  if (splitMode === 'full') setSplitMode('std');
+  else applySplitLayout();
+
+  resetZoom();
+  const stage = document.getElementById('a-stage');
+  stage.scrollTop = 0;
+
+  const hasTwo = Boolean(item.aImgId2);
+  const tab1 = document.getElementById('tab-p1');
+  const tab2 = document.getElementById('tab-p2');
+  tab1.textContent = hasTwo ? '1/2' : '1/1';
+  tab2.style.display = hasTwo ? 'inline-block' : 'none';
+  setActivePageTab(1);
+
+  const aQImg = document.getElementById('a-q-img');
+  const aQLoad = document.getElementById('a-q-loading');
+  const img1 = document.getElementById('a-img1');
+  const img2 = document.getElementById('a-img2');
+  const aLoad = document.getElementById('a-loading');
+
+  aQImg.style.display = 'none';
+  aQImg.removeAttribute('src');
+  aQLoad.style.display = item.qImgId ? 'block' : 'none';
+
+  img1.style.display = 'none';
+  img2.style.display = 'none';
+  aLoad.style.display = (item.aImgId1 || item.aImgId2) ? 'block' : 'none';
+
+  try {
+    const [qSrc, a1Src, a2Src] = await Promise.all([
+      item.qImgId ? fetchImage(item.qImgId) : Promise.resolve(''),
+      item.aImgId1 ? fetchImage(item.aImgId1) : Promise.resolve(''),
+      item.aImgId2 ? fetchImage(item.aImgId2) : Promise.resolve('')
+    ]);
+    if (loadSeq !== reviewLoadSeq || !isReviewMode) return;
+
+    if (qSrc) {
+      aQImg.src = qSrc;
+      aQImg.style.display = 'block';
+    }
+    if (a1Src) {
+      img1.src = a1Src;
+      img1.style.display = 'block';
+    }
+    if (a2Src) {
+      img2.src = a2Src;
+      img2.style.display = 'block';
+    }
+  } catch (e) {
+    if (loadSeq === reviewLoadSeq && isReviewMode) {
+      alert('画像の読み込みに失敗しました: ' + e.message);
+    }
+  } finally {
+    if (loadSeq === reviewLoadSeq) {
+      aQLoad.style.display = 'none';
+      aLoad.style.display = 'none';
+    }
+  }
+}
+
+function moveReviewItem(delta) {
+  const nextIdx = reviewIdx + delta;
+  if (nextIdx < 0 || nextIdx >= dailyHistoryItems.length) return;
+  openReviewItem(nextIdx);
+}
+
+function closeReviewMode() {
+  isReviewMode = false;
+  reviewLoadSeq++;
+  document.getElementById('a-review-meta').classList.remove('show');
+  document.getElementById('a-bottom-review').style.display = 'none';
+  document.getElementById('a-bottom-session').style.display = 'flex';
+  showScreen('scr-home');
+  document.getElementById('modal-daily').classList.add('show');
 }
 
 /* ====== お祝いモーダル（通常 / 5日連続特別演出） ====== */
@@ -1537,6 +1839,8 @@ async function loadHome() {
 
 function goHome() {
   stopTimer();
+  isReviewMode = false;
+  closeDailyModal();
   loadHome();
 }
 
@@ -1706,6 +2010,11 @@ function syncAnswerPageTab() {
 
 async function showAnswer() {
   stopTimer();
+  isReviewMode = false;
+  document.getElementById('a-review-meta').classList.remove('show');
+  document.getElementById('a-bottom-review').style.display = 'none';
+  document.getElementById('a-bottom-session').style.display = 'flex';
+
   const p = sessionProblems[sessionIdx];
   showScreen('scr-answer');
 
@@ -1720,11 +2029,20 @@ async function showAnswer() {
   stage.scrollTop = 0;
 
   const aQImg = document.getElementById('a-q-img');
+  const aQLoad = document.getElementById('a-q-loading');
+  aQLoad.style.display = 'none';
   const qSrc = imgCache[p.qImgId] || document.getElementById('q-img').src;
   if (qSrc) {
     aQImg.src = qSrc;
+    aQImg.style.display = 'block';
   } else {
-    fetchImage(p.qImgId).then(src => { aQImg.src = src; }).catch(() => {});
+    aQImg.style.display = 'none';
+    aQLoad.style.display = 'block';
+    fetchImage(p.qImgId).then(src => {
+      aQImg.src = src;
+      aQImg.style.display = 'block';
+      aQLoad.style.display = 'none';
+    }).catch(() => { aQLoad.style.display = 'none'; });
   }
 
   const hasTwo = Boolean(p.aImgId2);
@@ -1772,6 +2090,7 @@ function showDoneScreen() {
 }
 
 async function submitResult(isCorrect) {
+  if (isReviewMode) return;
   const p = sessionProblems[sessionIdx];
   setLoading(true, '記録中...');
   try {
