@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>詰パラ演習アプリ</title>
@@ -741,7 +742,7 @@
   <section id="scr-login" class="screen active">
     <div class="center-box">
       <div class="app-logo">詰パラ演習アプリ</div>
-      <div class="sub-text">許可されたGoogleアカウントで<br>ログインしてご利用ください</div>
+      <div class="sub-text">許可されたGoogleアカウントで<br>ログインしてご利用ください<br><span style="font-size:12px;">（一度ログインすると次回から自動で開きます）</span></div>
       <div id="g-signin-btn"></div>
       <div id="login-err" class="err-msg"></div>
     </div>
@@ -753,7 +754,7 @@
       <div class="header-title">詰パラ演習</div>
       <div style="display:flex; gap:8px;">
         <button class="icon-btn" onclick="openPinModal()">⚙ 保護者</button>
-        <button class="icon-btn" onclick="logout()">ログアウト</button>
+        <button class="icon-btn" onclick="confirmLogout()">ログアウト</button>
       </div>
     </div>
     <div class="home-body">
@@ -1077,8 +1078,19 @@
 <script>
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbzd8d8v2bS0mU6Go5-EHRHQF_fE6f-gKq-Hvll1Pw3m4W87cZeq_DA8XFcYe9J9rwfjjg/exec';
 const CLIENT_ID = '845371976716-agdsed0c2ksl1dhf090j79rrvobt4bgj.apps.googleusercontent.com';
+const SESSION_STORAGE_KEY = 'tsumepara_session_token';
 
-let idToken = sessionStorage.getItem('tsumepara_token') || '';
+let sessionToken = '';
+try {
+  sessionToken = localStorage.getItem(SESSION_STORAGE_KEY) || '';
+  sessionStorage.removeItem('tsumepara_token');
+} catch (e) {
+  sessionToken = '';
+}
+
+let googleAuthInitialized = false;
+let googleAuthRetryCount = 0;
+
 let currentPin = '';
 let sessionProblems = [];
 let sessionIdx = 0;
@@ -1110,12 +1122,8 @@ let answerZoom = 100;  // 解答画像の拡大率(%)
 
 window.onload = () => {
   initSplitResizer();
-  if (typeof google !== 'undefined' && google.accounts) {
-    initGoogleAuth();
-  } else {
-    setTimeout(() => { if (typeof google !== 'undefined') initGoogleAuth(); }, 800);
-  }
-  if (idToken) {
+  ensureGoogleButtonRendered();
+  if (sessionToken) {
     loadHome();
   }
 };
@@ -1136,19 +1144,57 @@ function formatElapsedSec(sec) {
   return m > 0 ? `${m}分${String(r).padStart(2, '0')}秒` : `${r}秒`;
 }
 
-function initGoogleAuth() {
-  google.accounts.id.initialize({
-    client_id: CLIENT_ID,
-    callback: (res) => {
-      idToken = res.credential;
-      sessionStorage.setItem('tsumepara_token', idToken);
-      document.getElementById('login-err').textContent = '';
-      loadHome();
+function ensureGoogleButtonRendered() {
+  const btnWrap = document.getElementById('g-signin-btn');
+  if (googleAuthInitialized && btnWrap && btnWrap.childElementCount > 0) return;
+
+  if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
+    if (!googleAuthInitialized) {
+      google.accounts.id.initialize({
+        client_id: CLIENT_ID,
+        callback: handleGoogleCredential
+      });
+      googleAuthInitialized = true;
     }
-  });
-  google.accounts.id.renderButton(document.getElementById('g-signin-btn'), {
-    theme: 'outline', size: 'large', width: 260, text: 'signin_with'
-  });
+    if (btnWrap) {
+      btnWrap.innerHTML = '';
+      google.accounts.id.renderButton(btnWrap, {
+        theme: 'outline', size: 'large', width: 260, text: 'signin_with'
+      });
+    }
+    return;
+  }
+
+  if (googleAuthRetryCount < 20) {
+    googleAuthRetryCount++;
+    setTimeout(ensureGoogleButtonRendered, 400);
+  }
+}
+
+async function handleGoogleCredential(res) {
+  const googleIdToken = res && res.credential ? res.credential : '';
+  if (!googleIdToken) return;
+
+  document.getElementById('login-err').textContent = '';
+  setLoading(true, 'ログイン中...');
+  try {
+    const data = await api('createSession', { idToken: googleIdToken });
+    if (!data || !data.sessionToken) {
+      throw new Error('ログインの保存に失敗しました。再度お試しください');
+    }
+    sessionToken = data.sessionToken;
+    try {
+      localStorage.setItem(SESSION_STORAGE_KEY, sessionToken);
+    } catch (e) {
+      // プライベートブラウズ等で保存できない場合もメモリ上で継続
+    }
+    await loadHome();
+  } catch (e) {
+    setLoading(false);
+    document.getElementById('login-err').textContent = e.message || 'ログインに失敗しました';
+    showScreen('scr-login');
+    ensureGoogleButtonRendered();
+  }
 }
 
 function showScreen(id) {
@@ -1162,29 +1208,58 @@ function setLoading(show, text = '読み込み中...') {
 }
 
 async function api(action, payload = {}) {
+  const bodyObj = (action === 'createSession')
+    ? { action, ...payload }
+    : { action, sessionToken, ...payload };
+
   const res = await fetch(GAS_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ action, idToken, ...payload })
+    body: JSON.stringify(bodyObj)
   });
   const json = await res.json();
   if (json.status !== 'ok') {
-    if (json.message && (json.message.includes('認証') || json.message.includes('ログイン'))) {
-      logout(json.message);
+    const msg = json.message || '通信エラーが発生しました';
+    if (action !== 'createSession' && (
+      msg.includes('認証') ||
+      msg.includes('ログイン') ||
+      msg.includes('有効期限') ||
+      msg.includes('利用許可')
+    )) {
+      logout(msg, true);
     }
-    throw new Error(json.message || '通信エラーが発生しました');
+    throw new Error(msg);
   }
   return json.data;
 }
 
-function logout(msg = '') {
-  idToken = '';
-  sessionStorage.removeItem('tsumepara_token');
+function confirmLogout() {
+  if (!confirm('ログアウトしますか？\n次回開くときに再度Googleログインが必要になります。')) return;
+  logout('', false);
+}
+
+function logout(msg = '', skipServerRevoke = false) {
+  const prevToken = sessionToken;
+  sessionToken = '';
+  try {
+    localStorage.removeItem(SESSION_STORAGE_KEY);
+    sessionStorage.removeItem('tsumepara_token');
+  } catch (e) {}
+
+  if (!skipServerRevoke && prevToken) {
+    fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'revokeSession', sessionToken: prevToken })
+    }).catch(() => {});
+  }
+
   stopTimer();
   isReviewMode = false;
   closeDailyModal();
   showScreen('scr-login');
   document.getElementById('login-err').textContent = msg;
+  ensureGoogleButtonRendered();
 }
 
 /* ====== キャラクターシルエット（SVG）＆テーマ定義 ====== */
@@ -1832,6 +1907,7 @@ async function loadHome() {
   } catch (e) {
     document.getElementById('login-err').textContent = e.message;
     showScreen('scr-login');
+    ensureGoogleButtonRendered();
   } finally {
     setLoading(false);
   }
