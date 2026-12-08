@@ -21,6 +21,10 @@
       --border: #e0ddd5;
       --gold: #c98a1c;
       --gold-bg: #fff8e6;
+      --revenge: #0284c7;
+      --revenge-dark: #0369a1;
+      --revenge-bg: #e0f2fe;
+      --revenge-border: #38bdf8;
       --flame: #e85d04;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -137,6 +141,47 @@
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
 
+    /* 昨日（1日前）限定リベンジ案内バナー */
+    .revenge-banner {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 2px solid var(--revenge-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: none; flex-direction: column; gap: 9px;
+      box-shadow: 0 2px 8px rgba(2,132,199,0.12);
+    }
+    .revenge-banner.show { display: flex; }
+    .revenge-banner-head {
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+    .revenge-pill {
+      background: var(--revenge); color: #fff;
+      font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+    }
+    .revenge-banner-title {
+      font-size: 13px; font-weight: 800; color: #0c4a6e;
+    }
+    .revenge-banner-sub {
+      font-size: 11px; color: #075985; line-height: 1.5; font-weight: 600;
+    }
+    .revenge-btn {
+      width: 100%; padding: 11px 12px; border: none; border-radius: 10px;
+      background: var(--revenge); color: #fff; font-size: 14px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(2,132,199,0.22);
+    }
+    .revenge-btn:active { background: var(--revenge-dark); transform: scale(0.99); }
+
+    /* リベンジ演習中の強調バー */
+    .revenge-mode-bar {
+      display: none;
+      flex: 0 0 auto;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      color: #fff; font-size: 12px; font-weight: 800;
+      padding: 6px 12px;
+      align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .revenge-mode-bar.show { display: flex; }
+
     /* コレクション導線カード */
     .collection-banner {
       width: 100%;
@@ -221,6 +266,14 @@
       border: 2px solid var(--gold);
       box-shadow: 0 0 0 2px rgba(201,138,28,0.18);
     }
+    .cal-cell.achieved-revenge {
+      background: var(--revenge-bg);
+      border: 1.5px solid var(--revenge-border);
+    }
+    .cal-cell.yesterday-revenge {
+      background: #f0f9ff;
+      border: 2px dashed var(--revenge-border);
+    }
     .cal-cell.clickable {
       cursor: pointer;
       transition: transform 0.12s ease;
@@ -236,14 +289,20 @@
     .cal-mark {
       font-size: 16px; line-height: 1; font-weight: 800; color: var(--gold);
     }
+    .cal-mark.revenge-mark {
+      color: var(--revenge);
+    }
     .cal-count {
       font-size: 9px; font-weight: 700; color: #7a6330; line-height: 1;
+    }
+    .cal-count.revenge-cnt {
+      color: #0369a1;
     }
     .cal-count.partial-cnt {
       color: var(--accent); font-size: 10px;
     }
     .cal-legend {
-      display: flex; justify-content: flex-end; gap: 12px;
+      display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px;
       font-size: 11px; color: var(--sub); padding-top: 2px;
     }
 
@@ -325,6 +384,11 @@
     .daily-prob-sub {
       font-size: 11px; color: var(--sub); margin-top: 2px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .daily-revenge-tag {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      background: var(--revenge-bg); color: #0369a1;
+      padding: 1px 6px; border-radius: 99px; margin-left: 4px;
     }
     .daily-prob-arrow {
       font-size: 16px; font-weight: 700; color: #9aa09c; flex-shrink: 0;
@@ -575,10 +639,15 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
       display: flex; flex-direction: column; gap: 10px;
     }
+    .panel.revenge-panel {
+      background: #f0f9ff; border-color: #7dd3fc;
+    }
     .panel h3 { margin: 0; font-size: 15px; border-left: 4px solid var(--accent); padding-left: 8px; }
+    .panel.revenge-panel h3 { border-left-color: var(--revenge); color: #0c4a6e; }
     .field label { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; }
-    .field input {
-      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+    .field input, .field select {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 14px; background: #fff; color: var(--text);
     }
     .prob-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -605,6 +674,10 @@
       background: linear-gradient(180deg, #fffdf7 0%, #fff8e6 100%);
       animation: popIn 0.28s ease-out;
     }
+    .celebrate-modal.revenge-celebrate {
+      border-color: var(--revenge-border);
+      background: linear-gradient(180deg, #f8fdff 0%, #e0f2fe 100%);
+    }
     .celebrate-stamp {
       width: 68px; height: 68px; margin: 0 auto;
       border-radius: 50%;
@@ -613,7 +686,12 @@
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 6px 16px rgba(201,138,28,0.35);
     }
+    .celebrate-modal.revenge-celebrate .celebrate-stamp {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      box-shadow: 0 6px 16px rgba(2,132,199,0.35);
+    }
     .celebrate-title { font-size: 20px; font-weight: 900; color: var(--accent); }
+    .celebrate-modal.revenge-celebrate .celebrate-title { color: #0369a1; }
     .celebrate-streak {
       font-size: 16px; font-weight: 800; color: var(--flame);
       background: #fff; border: 1px solid #f0d799; border-radius: 10px; padding: 8px 10px;
@@ -785,6 +863,18 @@
         </div>
       </div>
 
+      <!-- 昨日（1日前）未達時の当日限定リベンジ案内バナー -->
+      <div id="yesterday-revenge-banner" class="revenge-banner">
+        <div class="revenge-banner-head">
+          <span class="revenge-pill">今日限定</span>
+          <span class="revenge-banner-title" id="yesterday-revenge-title">昨日のリベンジができます！</span>
+        </div>
+        <div class="revenge-banner-sub" id="yesterday-revenge-sub">
+          昨日できなかった分を今日中に解くと、水色のリベンジスタンプ（☖）が押せます。（今日分の前後どちらでもOK）
+        </div>
+        <button class="revenge-btn" id="btn-yesterday-revenge" onclick="startYesterdayRevenge()">🔄 昨日のリベンジをする</button>
+      </div>
+
       <button id="btn-start" class="primary-btn" onclick="startSession(false)">今日の10問をはじめる</button>
       <div id="home-msg" class="sub-text" style="text-align:center; display:none;"></div>
 
@@ -804,7 +894,7 @@
       <div class="cal-card">
         <div class="cal-header">
           <button class="cal-nav-btn" onclick="moveCalMonth(-1)">◀</button>
-          <div class="cal-month-label" id="cal-month-label">2026年11月</div>
+          <div class="cal-month-label" id="cal-month-label">2026年12月</div>
           <button class="cal-nav-btn" onclick="moveCalMonth(1)">▶</button>
         </div>
         <div class="cal-weekdays">
@@ -812,7 +902,8 @@
         </div>
         <div class="cal-grid" id="cal-grid"></div>
         <div class="cal-legend">
-          <span><strong style="color:var(--gold);">☖</strong> <span id="cal-goal-legend">5問以上達成</span></span>
+          <span><strong style="color:var(--gold);">☖</strong> <span id="cal-goal-legend">通常達成（5問〜）</span></span>
+          <span><strong style="color:var(--revenge);">☖</strong> リベンジ達成</span>
           <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#eef6ed;border:1px solid #c8dfc6;vertical-align:middle;"></span> 途中</span>
         </div>
       </div>
@@ -862,6 +953,10 @@
         <button class="icon-btn" onclick="quitSession()">中断</button>
       </div>
     </div>
+    <div class="revenge-mode-bar" id="q-revenge-bar">
+      <span id="q-revenge-text">🔄 リベンジ中</span>
+      <span>水色スタンプ挑戦</span>
+    </div>
     <div class="meta-bar">
       <span id="q-meta-left">-</span>
       <span id="q-meta-right">-</span>
@@ -884,6 +979,11 @@
         <button class="ratio-btn" id="ratio-wide" onclick="setSplitMode('wide')">広め</button>
         <button class="ratio-btn" id="ratio-full" onclick="setSplitMode('full')">解答のみ</button>
       </div>
+    </div>
+
+    <div class="revenge-mode-bar" id="a-revenge-bar">
+      <span id="a-revenge-text">🔄 リベンジ中</span>
+      <span>水色スタンプ挑戦</span>
     </div>
 
     <!-- 確認専用モード時のみ表示する詳細バー -->
@@ -949,7 +1049,7 @@
       <div class="app-logo" id="done-score">8 / 10 問正解</div>
       <div id="done-streak-box" class="celebrate-streak" style="width:100%; max-width:320px;">🔥 連続 1日達成！</div>
       <div class="sub-text" id="done-sub">今日の演習が完了しました。<br>まだ解いていない問題からランダムに出題されます。</div>
-      <button class="primary-btn" style="max-width:320px;" onclick="startSession(true)">さらに追加で解く</button>
+      <button id="btn-done-extra" class="primary-btn" style="max-width:320px;" onclick="startSession(true)">さらに追加で解く</button>
       <button class="secondary-btn" style="max-width:320px;" onclick="goHome()">ホームでカレンダーを見る</button>
     </div>
   </section>
@@ -961,6 +1061,25 @@
       <button class="icon-btn" onclick="goHome()">閉じる</button>
     </div>
     <div class="admin-body">
+      <!-- 2日前以上の過去日リベンジ（保護者限定） -->
+      <div class="panel revenge-panel">
+        <h3>🔄 過去日のリベンジ（2日前以上）</h3>
+        <div class="sub-text" style="font-size:12px; color:#075985;">
+          学習開始日以降の「2日前以上の未達日」を選んでリベンジを開始できます。<br>
+          開始すると保護者画面は自動で閉じ、その日の達成または中断と同時に許可は自動解除されます。
+        </div>
+        <div id="admin-revenge-empty" style="display:none; background:#fff; border:1px solid #bae6fd; border-radius:8px; padding:10px; font-size:12px; font-weight:700; color:var(--ok);">
+          🎉 2日前以上の未達日はありません！
+        </div>
+        <div id="admin-revenge-controls" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="field">
+            <label>リベンジする日付を選択</label>
+            <select id="admin-revenge-select"></select>
+          </div>
+          <button class="revenge-btn" onclick="startAdminRevenge()">🔄 この日のリベンジを開始する</button>
+        </div>
+      </div>
+
       <div class="panel">
         <h3>新着PDFの自動取り込み</h3>
         <div class="sub-text" style="font-size:12px;">Googleドライブに新しい号のPDFを入れた後、下のボタンから取り込み画面を開いて▶ボタンを押してください。</div>
@@ -1033,16 +1152,17 @@
         <span>タップで問題・解答を確認</span>
       </div>
       <div class="daily-prob-list" id="daily-prob-list"></div>
+      <button id="btn-daily-revenge" class="revenge-btn" style="display:none; flex:0 0 auto;" onclick="startYesterdayRevengeFromModal()">🔄 昨日のリベンジをする</button>
       <button class="secondary-btn" style="flex:0 0 auto; padding:11px;" onclick="closeDailyModal()">閉じる</button>
     </div>
   </div>
 
-  <!-- 通常の目標達成お祝いモーダル -->
+  <!-- 通常の目標達成お祝いモーダル（リベンジ達成兼用） -->
   <div id="modal-celebrate" class="overlay">
-    <div class="modal celebrate-modal">
+    <div id="celebrate-modal-box" class="modal celebrate-modal">
       <div class="celebrate-stamp">☖</div>
       <div class="celebrate-title" id="cel-title">今日の目標 5問達成！</div>
-      <div class="sub-text" style="font-size:13px;">カレンダーに今日の印が付きました！</div>
+      <div class="sub-text" id="cel-sub" style="font-size:13px;">カレンダーに今日の印が付きました！</div>
       <div class="celebrate-streak" id="cel-streak">🔥 連続 1日達成！</div>
       <div id="cel-next-bonus" style="font-size:12px; font-weight:700; color:#7a5812;"></div>
       <button class="primary-btn" style="padding:13px; font-size:15px;" onclick="closeCelebrateModal()">つづける</button>
@@ -1100,7 +1220,15 @@ let imgCache = {};
 let timerId = null;
 let elapsedSec = 0;
 let adminProblems = [];
+let adminMissedDates = [];
 let colabUrlCache = '';
+
+// リベンジモード管理状態
+let activeRevengeDate = '';    // 'yyyy-MM-dd' or ''
+let activeRevengeSource = '';  // 'yesterday' | 'admin' | ''
+let activeRevengePin = '';     // 2日前以上のみ一時保持（完了・中断時に即破棄）
+let lastSessionWasRevenge = false;
+let lastRevengeDateFinished = '';
 
 // 連続記録・カレンダー・コレクション・日別確認状態
 let streakState = null;
@@ -1137,11 +1265,33 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function formatShortDateJa(dateKey) {
+  if (!dateKey) return '';
+  const parts = dateKey.split('-').map(Number);
+  if (parts.length !== 3) return dateKey;
+  const dow = ['日', '月', '火', '水', '木', '金', '土'][new Date(parts[0], parts[1] - 1, parts[2]).getDay()];
+  return `${parts[1]}月${parts[2]}日(${dow})`;
+}
+
+function formatFullDateJa(dateKey) {
+  if (!dateKey) return '';
+  const parts = dateKey.split('-').map(Number);
+  if (parts.length !== 3) return dateKey;
+  const dow = ['日', '月', '火', '水', '木', '金', '土'][new Date(parts[0], parts[1] - 1, parts[2]).getDay()];
+  return `${parts[0]}/${parts[1]}/${parts[2]}(${dow})`;
+}
+
 function formatElapsedSec(sec) {
   const s = Math.max(0, parseInt(sec, 10) || 0);
   const m = Math.floor(s / 60);
   const r = s % 60;
   return m > 0 ? `${m}分${String(r).padStart(2, '0')}秒` : `${r}秒`;
+}
+
+function clearRevengeState() {
+  activeRevengeDate = '';
+  activeRevengeSource = '';
+  activeRevengePin = '';
 }
 
 function ensureGoogleButtonRendered() {
@@ -1241,6 +1391,8 @@ function confirmLogout() {
 function logout(msg = '', skipServerRevoke = false) {
   const prevToken = sessionToken;
   sessionToken = '';
+  currentPin = '';
+  clearRevengeState();
   try {
     localStorage.removeItem(SESSION_STORAGE_KEY);
     sessionStorage.removeItem('tsumepara_token');
@@ -1407,7 +1559,7 @@ function renderStreakAndCalendar(streak) {
   const pct = Math.min(100, Math.round((cnt / goal) * 100));
 
   document.getElementById('today-prog-text').textContent = `今日のスタンプ進捗：${cnt} / ${goal}問`;
-  document.getElementById('cal-goal-legend').textContent = `${goal}問以上達成`;
+  document.getElementById('cal-goal-legend').textContent = `通常達成（${goal}問〜）`;
 
   const badge = document.getElementById('today-status-badge');
   const fill = document.getElementById('today-prog-fill');
@@ -1439,6 +1591,21 @@ function renderStreakAndCalendar(streak) {
     hint.innerHTML = `<span>🎁 次の特別応援メッセージ（${nextMilestone}日連続）まであと <strong>${remDays}日</strong></span>`;
   }
 
+  // 昨日（1日前）未達時の当日限定リベンジ案内バナー
+  const yBanner = document.getElementById('yesterday-revenge-banner');
+  const yr = streak.yesterdayRevenge;
+  if (yr && yr.canRevenge) {
+    yBanner.classList.add('show');
+    document.getElementById('yesterday-revenge-title').textContent =
+      `昨日 ${formatShortDateJa(yr.dateKey)} のリベンジができます！`;
+    document.getElementById('yesterday-revenge-sub').textContent =
+      `今日中にあと ${yr.remainingCount} 問解くと、水色のリベンジスタンプ（☖）が押せます。（今日分の前後どちらでもOK）`;
+    document.getElementById('btn-yesterday-revenge').textContent =
+      `🔄 昨日のリベンジをする（あと${yr.remainingCount}問）`;
+  } else {
+    yBanner.classList.remove('show');
+  }
+
   renderCalendarGrid();
 }
 
@@ -1459,8 +1626,11 @@ function renderCalendarGrid() {
   const firstDow = new Date(calYear, calMonth - 1, 1).getDay();
   const daysInMonth = new Date(calYear, calMonth, 0).getDate();
   const counts = streakState.dailyCounts || {};
+  const statsMap = streakState.dailyStats || {};
   const goal = streakState.goal || 5;
   const todayKey = streakState.todayKey || '';
+  const yr = streakState.yesterdayRevenge;
+  const revengeableYesterdayKey = (yr && yr.canRevenge) ? yr.dateKey : '';
 
   for (let i = 0; i < firstDow; i++) {
     const empty = document.createElement('div');
@@ -1472,31 +1642,43 @@ function renderCalendarGrid() {
     const dow = (firstDow + day - 1) % 7;
     const key = `${calYear}-${String(calMonth).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     const c = counts[key] || 0;
+    const st = statsMap[key] || null;
     const achieved = c >= goal;
+    const achievedByRevenge = Boolean(achieved && st && st.achievedByRevenge);
     const isFuture = Boolean(todayKey && key > todayKey);
+    const isYesterdayRevengeable = (key === revengeableYesterdayKey);
     const hasRecord = c > 0 && !isFuture;
+    const isClickable = hasRecord || isYesterdayRevengeable;
 
     const cell = document.createElement('div');
     let cls = 'cal-cell';
     if (dow === 0) cls += ' sun';
     if (dow === 6) cls += ' sat';
     if (key === todayKey) cls += ' today';
-    if (achieved) cls += ' achieved';
+    if (achievedByRevenge) cls += ' achieved-revenge';
+    else if (achieved) cls += ' achieved';
+    else if (isYesterdayRevengeable) cls += ' yesterday-revenge';
     else if (c > 0) cls += ' partial';
-    if (hasRecord) cls += ' clickable';
+    if (isClickable) cls += ' clickable';
     cell.className = cls;
 
-    if (hasRecord) {
+    if (isClickable) {
       cell.setAttribute('role', 'button');
       cell.setAttribute('tabindex', '0');
-      cell.onclick = () => openDailyModal(key);
+      cell.onclick = () => handleCalendarDayClick(key, c, isYesterdayRevengeable);
     }
 
     if (achieved) {
       cell.innerHTML = `
         <div class="cal-day-num">${day}</div>
-        <div class="cal-mark">☖</div>
-        <div class="cal-count">${c}問</div>
+        <div class="cal-mark ${achievedByRevenge ? 'revenge-mark' : ''}">☖</div>
+        <div class="cal-count ${achievedByRevenge ? 'revenge-cnt' : ''}">${c}問</div>
+      `;
+    } else if (isYesterdayRevengeable) {
+      cell.innerHTML = `
+        <div class="cal-day-num">${day}</div>
+        <div style="font-size:12px; line-height:1; color:var(--revenge);">🔄</div>
+        <div class="cal-count revenge-cnt">${c > 0 ? `${c}/${goal}` : '救済'}</div>
       `;
     } else if (c > 0) {
       cell.innerHTML = `
@@ -1510,6 +1692,16 @@ function renderCalendarGrid() {
   }
 }
 
+function handleCalendarDayClick(dateKey, count, isYesterdayRevengeable) {
+  if (isYesterdayRevengeable && count === 0) {
+    startYesterdayRevenge();
+    return;
+  }
+  if (count > 0) {
+    openDailyModal(dateKey, isYesterdayRevengeable);
+  }
+}
+
 /* ====== 日別記録モーダル＆確認専用モード ====== */
 function setDailySummaryValues(total, correct, incorrect) {
   const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
@@ -1519,7 +1711,7 @@ function setDailySummaryValues(total, correct, incorrect) {
   document.getElementById('daily-val-acc').textContent = `${acc}%`;
 }
 
-async function openDailyModal(dateKey) {
+async function openDailyModal(dateKey, canRevengeYesterday = false) {
   if (!streakState) return;
   const statsMap = streakState.dailyStats || {};
   const rec = statsMap[dateKey];
@@ -1529,13 +1721,23 @@ async function openDailyModal(dateKey) {
   const total = rec ? Number(rec.total || 0) : fallbackCount;
   const correct = rec ? Number(rec.correct || 0) : 0;
   const incorrect = rec ? Number(rec.incorrect || 0) : Math.max(0, total - correct);
+  const achievedByRevenge = Boolean(rec && rec.achievedByRevenge);
 
   const [y, m, d] = dateKey.split('-').map(Number);
   const dowLabels = ['日', '月', '火', '水', '木', '金', '土'];
   const dow = dowLabels[new Date(y, m - 1, d).getDay()];
 
-  document.getElementById('daily-modal-date').textContent = `${y}年${m}月${d}日（${dow}）の記録`;
+  document.getElementById('daily-modal-date').textContent =
+    `${y}年${m}月${d}日（${dow}）の記録${achievedByRevenge ? '（🔄リベンジ達成）' : ''}`;
   setDailySummaryValues(total, correct, incorrect);
+
+  const revBtn = document.getElementById('btn-daily-revenge');
+  if (canRevengeYesterday && streakState.yesterdayRevenge && streakState.yesterdayRevenge.canRevenge) {
+    revBtn.style.display = 'block';
+    revBtn.textContent = `🔄 昨日のリベンジをする（あと${streakState.yesterdayRevenge.remainingCount}問）`;
+  } else {
+    revBtn.style.display = 'none';
+  }
 
   const listWrap = document.getElementById('daily-prob-list');
   listWrap.innerHTML = `
@@ -1557,6 +1759,10 @@ async function openDailyModal(dateKey) {
         Number(data.summary.correct || 0),
         Number(data.summary.incorrect || 0)
       );
+      if (data.summary.achievedByRevenge) {
+        document.getElementById('daily-modal-date').textContent =
+          `${y}年${m}月${d}日（${dow}）の記録（🔄リベンジ達成）`;
+      }
     }
     dailyHistoryItems = (data && data.items) ? data.items : [];
     renderDailyProblemList();
@@ -1587,12 +1793,15 @@ function renderDailyProblemList() {
     const subParts = [];
     if (item.author) subParts.push(item.author);
     subParts.push(`解答時間 ${formatElapsedSec(item.elapsedSec)}`);
+    const revengeTagHtml = item.isRevenge
+      ? `<span class="daily-revenge-tag">🔄${escapeHtml(item.recordedDateKey || '')}</span>`
+      : '';
 
     btn.innerHTML = `
       <div class="daily-prob-order">${item.order}</div>
       <div class="daily-prob-mark ${item.isCorrect ? 'ok' : 'ng'}">${item.isCorrect ? '○' : '×'}</div>
       <div class="daily-prob-info">
-        <div class="daily-prob-title">${escapeHtml(titleText)}</div>
+        <div class="daily-prob-title">${escapeHtml(titleText)}${revengeTagHtml}</div>
         <div class="daily-prob-sub">${escapeHtml(subParts.join(' ｜ '))}</div>
       </div>
       <div class="daily-prob-arrow">›</div>
@@ -1628,6 +1837,7 @@ async function openReviewItem(idx) {
   document.getElementById('modal-daily').classList.remove('show');
   showScreen('scr-answer');
 
+  document.getElementById('a-revenge-bar').classList.remove('show');
   const movesStr = item.moves ? `（${item.moves}手）` : '';
   document.getElementById('a-title').textContent = `確認 ${item.order}/${dailyHistoryItems.length} ${item.number}${movesStr}`;
 
@@ -1722,10 +1932,22 @@ function closeReviewMode() {
   document.getElementById('modal-daily').classList.add('show');
 }
 
-/* ====== お祝いモーダル（通常 / 5日連続特別演出） ====== */
-function openCelebrateModal(streak, onClose) {
+/* ====== お祝いモーダル（通常 / リベンジ / 5日連続特別演出） ====== */
+function openCelebrateModal(streak, isRevenge, targetDateKey, onClose) {
   pendingAfterCelebrate = onClose;
-  document.getElementById('cel-title').textContent = `今日の目標 ${streak.goal}問達成！`;
+  const box = document.getElementById('celebrate-modal-box');
+  if (isRevenge) {
+    box.classList.add('revenge-celebrate');
+    document.getElementById('cel-title').textContent =
+      `${formatShortDateJa(targetDateKey)} リベンジ達成！`;
+    document.getElementById('cel-sub').textContent =
+      'カレンダーに水色のリベンジスタンプ（☖）が付きました！';
+  } else {
+    box.classList.remove('revenge-celebrate');
+    document.getElementById('cel-title').textContent = `今日の目標 ${streak.goal}問達成！`;
+    document.getElementById('cel-sub').textContent = 'カレンダーに今日の印が付きました！';
+  }
+
   const bestNote = (streak.currentStreak >= streak.bestStreak && streak.currentStreak > 1) ? '（自己ベスト！）' : '';
   document.getElementById('cel-streak').textContent = `🔥 連続 ${streak.currentStreak}日達成！${bestNote}`;
 
@@ -1868,8 +2090,9 @@ function renderCollectionList() {
   });
 }
 
-/* ====== ホーム・演習フロー ====== */
+/* ====== ホーム・演習フロー・リベンジ開始 ====== */
 async function loadHome() {
+  clearRevengeState();
   setLoading(true, 'データを読み込み中...');
   try {
     const data = await api('getDailyProblems', { excludeIds: [], limit: 1 });
@@ -1916,11 +2139,16 @@ async function loadHome() {
 function goHome() {
   stopTimer();
   isReviewMode = false;
+  currentPin = '';
+  clearRevengeState();
   closeDailyModal();
   loadHome();
 }
 
 async function startSession(isExtra) {
+  clearRevengeState();
+  lastSessionWasRevenge = false;
+  lastRevengeDateFinished = '';
   setLoading(true, '問題を用意しています...');
   try {
     const data = await api('getDailyProblems', { excludeIds: isExtra ? solvedIdsToday : [] });
@@ -1940,6 +2168,68 @@ async function startSession(isExtra) {
   }
 }
 
+function startYesterdayRevengeFromModal() {
+  closeDailyModal();
+  startYesterdayRevenge();
+}
+
+async function startYesterdayRevenge() {
+  if (!streakState || !streakState.yesterdayRevenge || !streakState.yesterdayRevenge.canRevenge) {
+    alert('昨日はすでに達成済みか、リベンジ対象外です。');
+    return;
+  }
+  const yr = streakState.yesterdayRevenge;
+  await startRevengeSession(yr.dateKey, yr.remainingCount, 'yesterday', '');
+}
+
+async function startAdminRevenge() {
+  if (!currentPin) {
+    alert('保護者認証が必要です。');
+    return;
+  }
+  const sel = document.getElementById('admin-revenge-select');
+  const dateKey = sel ? sel.value : '';
+  if (!dateKey) {
+    alert('リベンジする日付を選択してください。');
+    return;
+  }
+  const targetInfo = adminMissedDates.find(m => m.dateKey === dateKey);
+  const remCount = targetInfo ? Math.max(1, targetInfo.remainingCount) : (streakState ? streakState.goal : 5);
+  const pinForSession = currentPin;
+  // セキュリティのため保護者画面のPIN状態はクリアして演習へ遷移
+  currentPin = '';
+  await startRevengeSession(dateKey, remCount, 'admin', pinForSession);
+}
+
+async function startRevengeSession(targetDateKey, neededCount, source, pinForSession) {
+  setLoading(true, `${formatShortDateJa(targetDateKey)} のリベンジ問題を準備中...`);
+  try {
+    const limit = Math.max(1, parseInt(neededCount, 10) || 5);
+    const data = await api('getDailyProblems', { excludeIds: solvedIdsToday, limit });
+    if (!data.problems || data.problems.length === 0) {
+      alert('出題できる問題がありませんでした。');
+      clearRevengeState();
+      return;
+    }
+    if (data.streak) streakState = data.streak;
+    activeRevengeDate = targetDateKey;
+    activeRevengeSource = source;
+    activeRevengePin = pinForSession || '';
+    lastSessionWasRevenge = true;
+    lastRevengeDateFinished = targetDateKey;
+
+    sessionProblems = data.problems;
+    sessionIdx = 0;
+    sessionCorrect = 0;
+    showCurrentProblem();
+  } catch (e) {
+    clearRevengeState();
+    alert(e.message);
+  } finally {
+    setLoading(false);
+  }
+}
+
 async function fetchImage(fileId) {
   if (!fileId) return '';
   if (imgCache[fileId]) return imgCache[fileId];
@@ -1948,11 +2238,31 @@ async function fetchImage(fileId) {
   return data.dataUrl;
 }
 
+function updateRevengeBars() {
+  const qBar = document.getElementById('q-revenge-bar');
+  const aBar = document.getElementById('a-revenge-bar');
+  if (activeRevengeDate) {
+    const label = activeRevengeSource === 'admin'
+      ? `🛡️ 保護者許可：${formatShortDateJa(activeRevengeDate)} リベンジ`
+      : `🔄 ${formatShortDateJa(activeRevengeDate)}（昨日）リベンジ`;
+    document.getElementById('q-revenge-text').textContent = label;
+    document.getElementById('a-revenge-text').textContent = label;
+    qBar.classList.add('show');
+    aBar.classList.add('show');
+  } else {
+    qBar.classList.remove('show');
+    aBar.classList.remove('show');
+  }
+}
+
 async function showCurrentProblem() {
   const p = sessionProblems[sessionIdx];
   showScreen('scr-question');
+  updateRevengeBars();
 
-  document.getElementById('q-progress').textContent = `${sessionIdx + 1} / ${sessionProblems.length}`;
+  document.getElementById('q-progress').textContent = activeRevengeDate
+    ? `リベンジ ${sessionIdx + 1} / ${sessionProblems.length}`
+    : `${sessionIdx + 1} / ${sessionProblems.length}`;
   document.getElementById('q-meta-left').textContent = `${p.issue} ${p.corner} ${p.number}`;
   document.getElementById('q-meta-right').textContent = `${p.moves ? p.moves + '手' : ''} ${p.author}`;
 
@@ -2093,6 +2403,7 @@ async function showAnswer() {
 
   const p = sessionProblems[sessionIdx];
   showScreen('scr-answer');
+  updateRevengeBars();
 
   const movesStr = p.moves ? `（${p.moves}手）` : '';
   document.getElementById('a-title').textContent = `${sessionIdx + 1}/${sessionProblems.length} ${p.number}${movesStr}`;
@@ -2152,14 +2463,26 @@ async function showAnswer() {
 }
 
 function showDoneScreen() {
+  clearRevengeState();
   document.getElementById('done-score').textContent = `${sessionCorrect} / ${sessionProblems.length} 問正解`;
   const box = document.getElementById('done-streak-box');
-  if (streakState) {
-    if (streakState.todayAchieved) {
-      box.textContent = `☖ 今日のスタンプ獲得！（本日${streakState.todayCount}問｜🔥 ${streakState.currentStreak}日連続）`;
-    } else {
-      const rem = Math.max(1, streakState.goal - streakState.todayCount);
-      box.textContent = `本日 ${streakState.todayCount} / ${streakState.goal}問（スタンプまであと${rem}問）`;
+  const sub = document.getElementById('done-sub');
+  const extraBtn = document.getElementById('btn-done-extra');
+
+  if (lastSessionWasRevenge) {
+    box.textContent = `🔄 ${formatShortDateJa(lastRevengeDateFinished)} リベンジ完了！（🔥 現在 ${streakState ? streakState.currentStreak : 0}日連続）`;
+    sub.innerHTML = '水色のリベンジスタンプ（☖）を獲得しました！<br>ホームに戻ってカレンダーを確認しよう。';
+    extraBtn.textContent = '今日の通常演習をはじめる';
+  } else {
+    extraBtn.textContent = 'さらに追加で解く';
+    sub.innerHTML = '今日の演習が完了しました。<br>まだ解いていない問題からランダムに出題されます。';
+    if (streakState) {
+      if (streakState.todayAchieved) {
+        box.textContent = `☖ 今日のスタンプ獲得！（本日${streakState.todayCount}問｜🔥 ${streakState.currentStreak}日連続）`;
+      } else {
+        const rem = Math.max(1, streakState.goal - streakState.todayCount);
+        box.textContent = `本日 ${streakState.todayCount} / ${streakState.goal}問（スタンプまであと${rem}問）`;
+      }
     }
   }
   showScreen('scr-done');
@@ -2168,9 +2491,18 @@ function showDoneScreen() {
 async function submitResult(isCorrect) {
   if (isReviewMode) return;
   const p = sessionProblems[sessionIdx];
-  setLoading(true, '記録中...');
+  const targetDate = activeRevengeDate || '';
+  const pinForReq = (activeRevengeSource === 'admin') ? activeRevengePin : '';
+
+  setLoading(true, targetDate ? 'リベンジ記録中...' : '記録中...');
   try {
-    const res = await api('recordAnswer', { problemId: p.id, isCorrect, elapsedSec });
+    const res = await api('recordAnswer', {
+      problemId: p.id,
+      isCorrect,
+      elapsedSec,
+      targetDate,
+      pin: pinForReq
+    });
     if (res && res.streak) {
       streakState = res.streak;
     }
@@ -2178,21 +2510,27 @@ async function submitResult(isCorrect) {
     solvedIdsToday.push(p.id);
     sessionIdx++;
 
+    // リベンジ対象日の必要問数に達したら即座に完了画面へ（超過記録＆一時PIN保持を防ぐ）
+    const finishedRevengeEarly = Boolean(res && res.isRevenge && res.targetRemainingCount <= 0);
+    if (finishedRevengeEarly) {
+      clearRevengeState();
+    }
+
     const proceed = () => {
-      if (sessionIdx < sessionProblems.length) {
+      if (!finishedRevengeEarly && sessionIdx < sessionProblems.length) {
         showCurrentProblem();
       } else {
         showDoneScreen();
       }
     };
 
-    if (res && res.justAchievedToday && res.streak) {
+    if (res && res.justAchievedTarget && res.streak) {
       setLoading(false);
       // 5日連続ごと（5の倍数）は特別応援メッセージポップアップを表示
       if (res.unlockedBonus) {
         openBonusModal(res.unlockedBonus, false, proceed);
       } else {
-        openCelebrateModal(res.streak, proceed);
+        openCelebrateModal(res.streak, Boolean(res.isRevenge), res.targetDate, proceed);
       }
       return;
     }
@@ -2205,7 +2543,10 @@ async function submitResult(isCorrect) {
 }
 
 function quitSession() {
-  if (confirm('演習を中断してホームに戻りますか？')) goHome();
+  const msg = activeRevengeDate
+    ? 'リベンジを中断してホームに戻りますか？（これまでの解答分は保存されています）'
+    : '演習を中断してホームに戻りますか？';
+  if (confirm(msg)) goHome();
 }
 
 function startTimer() {
@@ -2241,12 +2582,14 @@ async function submitPin() {
     const data = await api('getAdminData', { pin });
     currentPin = pin;
     adminProblems = data.problems || [];
+    adminMissedDates = data.pastMissedDates || [];
     document.getElementById('set-emails').value = data.settings['許可メール'] || '';
     document.getElementById('set-limit').value = data.settings['1日の出題数'] || '10';
     document.getElementById('set-goal').value = data.settings['1日のスタンプ目標数'] || '5';
     document.getElementById('set-pin').value = data.settings['PIN'] || '1234';
     document.getElementById('set-colab').value = data.settings['ColabURL'] || '';
     colabUrlCache = data.settings['ColabURL'] || '';
+    renderAdminRevengeOptions();
     renderAdminList();
     closePinModal();
     showScreen('scr-admin');
@@ -2255,6 +2598,25 @@ async function submitPin() {
   } finally {
     setLoading(false);
   }
+}
+
+function renderAdminRevengeOptions() {
+  const emptyEl = document.getElementById('admin-revenge-empty');
+  const controlsEl = document.getElementById('admin-revenge-controls');
+  const sel = document.getElementById('admin-revenge-select');
+
+  if (!adminMissedDates || adminMissedDates.length === 0) {
+    emptyEl.style.display = 'block';
+    controlsEl.style.display = 'none';
+    return;
+  }
+
+  emptyEl.style.display = 'none';
+  controlsEl.style.display = 'flex';
+  sel.innerHTML = adminMissedDates.map(m => {
+    const label = `${formatFullDateJa(m.dateKey)}（あと${m.remainingCount}問${m.count > 0 ? `／済${m.count}問` : ''}）`;
+    return `<option value="${escapeHtml(m.dateKey)}">${escapeHtml(label)}</option>`;
+  }).join('');
 }
 
 function renderAdminList() {
@@ -2302,6 +2664,8 @@ async function confirmResetAll() {
     await api('resetAllRecords', { pin: currentPin });
     alert('すべての学習記録を消去しました。');
     adminProblems.forEach(p => { p.tries = 0; p.corrects = 0; });
+    adminMissedDates = [];
+    renderAdminRevengeOptions();
     renderAdminList();
   } catch (e) {
     alert(e.message);
