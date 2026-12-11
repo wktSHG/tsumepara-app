@@ -887,7 +887,7 @@
             <div class="collection-banner-sub">5日連続ごとに届く特別メッセージを一覧で見る</div>
           </div>
         </div>
-        <div class="collection-banner-count" id="home-col-count">0 / 160</div>
+        <div class="collection-banner-count" id="home-col-count">0種類</div>
       </button>
 
       <!-- スタンプカレンダー -->
@@ -935,7 +935,7 @@
     <div class="col-body">
       <div class="col-summary-card">
         <div>
-          <div class="col-summary-num" id="col-progress-num">0 / 160 種類</div>
+          <div class="col-summary-num" id="col-progress-num">0 種類</div>
           <div class="col-summary-sub" id="col-progress-sub">5日連続達成ごとに新しい応援メッセージが解放されます</div>
         </div>
         <div style="font-size:32px; line-height:1;">🏆</div>
@@ -2019,10 +2019,9 @@ async function openCollection() {
   try {
     const data = await api('getCollection');
     collectionItems = data.items || [];
-    const total = data.totalCount || 160;
     const owned = data.ownedUniqueCount || 0;
 
-    document.getElementById('col-progress-num').textContent = `${owned} / ${total} 種類`;
+    document.getElementById('col-progress-num').textContent = `${owned} 種類`;
     document.getElementById('col-progress-sub').textContent =
       collectionItems.length > 0
         ? `累計 ${collectionItems.length}回獲得！カードをタップすると演出つきで見返せます`
@@ -2104,7 +2103,7 @@ async function loadHome() {
 
     if (data.collectionSummary) {
       document.getElementById('home-col-count').textContent =
-        `${data.collectionSummary.ownedUniqueCount} / ${data.collectionSummary.totalCount}`;
+        `${data.collectionSummary.ownedUniqueCount}種類`;
     }
 
     if (data.streak) {
